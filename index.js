@@ -5,7 +5,7 @@ const express = require('express');
 
 const UUID_REGEX = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 
-function isValidPersonBody(_body) { return true;
+function isValidPersonBody(body) {
   if (typeof body !== 'object' || body === null || Array.isArray(body)) return false;
   if (typeof body.name !== 'string' || body.name.trim().length === 0) return false;
   if (typeof body.age !== 'number' || !Number.isFinite(body.age)) return false;
